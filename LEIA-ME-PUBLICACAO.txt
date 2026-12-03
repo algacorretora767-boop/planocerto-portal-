@@ -1,0 +1,31 @@
+PLANO CERTO — AMBIENTE GRATUITO DE TESTES (RENDER)
+
+O que esta versão faz:
+- Prepara a aplicação Flask para iniciar no Render usando Gunicorn.
+- Mantém as páginas / e /admin e as APIs no mesmo domínio.
+- Usa SECRET_KEY gerada pelo Render.
+
+ATENÇÃO — TESTE APENAS:
+- O plano gratuito do Render pode suspender o serviço após inatividade.
+- O sistema atual usa SQLite em disco local. No Render gratuito, o disco é efêmero:
+  reinícios, novas publicações ou substituições da instância podem apagar os cadastros.
+- NÃO cadastre dados reais de clientes, CPFs, telefones ou informações sensíveis.
+- Esta configuração ainda NÃO conecta planocerto.tech; primeiro será criado um endereço
+  provisório *.onrender.com para testes.
+- Não compartilhe a senha administrativa nem use a senha inicial 123456 em produção.
+
+COMO PUBLICAR:
+1. Crie uma conta no GitHub e um repositório privado para este projeto.
+2. Envie todos os arquivos desta pasta para a raiz do repositório.
+3. Crie uma conta no Render e escolha New > Blueprint.
+4. Conecte o repositório do GitHub. O Render identificará render.yaml.
+5. Revise e crie o serviço gratuito.
+6. Aguarde o deploy e abra o endereço *.onrender.com fornecido pelo Render.
+7. Teste primeiro a página inicial e depois /admin.
+
+O primeiro acesso administrativo usa a senha temporária 123456 e exige a troca por
+uma senha forte de pelo menos 12 caracteres. Faça isso somente no ambiente de teste.
+
+Para publicação definitiva com clientes reais, antes será necessário migrar o banco
+SQLite para PostgreSQL gerenciado, configurar backups, domínio, HTTPS e revisar
+segurança e LGPD. Não basta apenas apontar o domínio para este serviço de teste.
